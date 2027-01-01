@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produto - Zé Delivery</title>
+  <script src="js/config.js"></script>
+  <script src="js/ensaio.js"></script>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '4663567700636723');
+  fbq('init', '4069268969910494');
+  fbq('init', '3600466893465757');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=4663567700636723&ev=PageView&noscript=1"
+  /></noscript>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=4069268969910494&ev=PageView&noscript=1"
+  /></noscript>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=3600466893465757&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+  <script src="vendor/utmify/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
+  <!-- UTMify Pixel — envia conversões com UTMs para a plataforma -->
+  <script>
+    window.pixelId = "69f2f1c293857094144d9ac5";
+    var a = document.createElement("script");
+    a.setAttribute("async", "");
+    a.setAttribute("defer", "");
+    a.setAttribute("src", "https://cdn.utmify.com.br/scripts/pixel/pixel.js");
+    document.head.appendChild(a);
+  </script>
+  <!-- Captura e persiste UTMs (da URL atual ou do localStorage herdado do index) -->
+  <script>
+  (function() {
+    var keys = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'];
+    var qs = new URLSearchParams(location.search);
+    keys.forEach(function(k) {
+      var fromUrl = qs.get(k);
+      if (fromUrl) localStorage.setItem('ze_' + k, fromUrl);
+    });
+  })();
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="vendor/font-awesome/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Poppins', sans-serif; background: #f4f4f4; }
+
+    /* ── Header ── */
+    .pd-header {
+      background: #f5f5f5;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .pd-back {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(0,0,0,.07); border: 1px solid #ddd; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; color: #1a1a1a; flex-shrink: 0;
+    }
+    .pd-header-title {
+      font-size: 15px; font-weight: 700; color: #1a1a1a;
+      overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+    }
+
+    /* ── Card produto ── */
+    .pd-card {
+      background: #fff;
+      border-radius: 16px;
+      margin: 12px;
+      border: 0.5px solid #eee;
+      overflow: hidden;
+    }
+    .pd-img-wrap {
+      background: #ffffff;
+      padding: 20px;
+    }
+    .pd-img-wrap img { width: 100%; height: auto; max-height: 200px; object-fit: contain; display: block; }
+    .pd-info { padding: 16px; }
+    .pd-nome { font-size: 17px; font-weight: 700; }
+    .pd-desc { font-size: 13px; color: #888; margin-top: 4px; margin-bottom: 10px; }
+    .pd-preco-antigo { font-size: 13px; color: #ff4d4d; text-decoration: line-through; }
+    .pd-preco { font-size: 22px; font-weight: 700; color: #077c22; }
+
+    /* ── Seções de opção ── */
+    .pd-section {
+      background: #fff;
+      border-radius: 16px;
+      margin: 8px 12px;
+      border: 0.5px solid #eee;
+      overflow: hidden;
+    }
+    .sec-header {
+      padding: 14px 16px;
+      border-bottom: 0.5px solid #eee;
+    }
+    .sec-header-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sec-header-left { display: flex; align-items: center; }
+    .sec-title { font-size: 14px; font-weight: 700; }
+    .sec-sub { font-size: 12px; color: #888; margin-top: 2px; }
+    .sec-badge-opt {
+      background: #e8e8e8; color: #666;
+      font-size: 11px; font-weight: 600; padding: 3px 8px;
+      border-radius: 20px; white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sec-badge-req {
+      background: #fff8cc; color: #b8860b;
+      border: 1px solid #ffe066;
+      font-size: 11px; font-weight: 700; padding: 3px 8px;
+      border-radius: 20px; white-space: nowrap; flex-shrink: 0;
+    }
+
+    /* ── Chips ── */
+    .chips-wrap { padding: 12px; }
+    .chip-opt {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #eee;
+      background: #fff;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+    }
+    .chip-opt:last-child { margin-bottom: 0; }
+    .chip-opt.selecionado { border-color: #ffcc01; background: #fffbe6; }
+    .chip-img { width: 44px; height: 44px; object-fit: contain; flex-shrink: 0; }
+    .chip-label { font-size: 14px; font-weight: 600; color: #1a1a1a; flex: 1; }
+    .chip-check {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid #ddd;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: background .15s, border-color .15s;
+    }
+    .chip-check i { display: none; }
+    .chip-opt.selecionado .chip-check { background: #ffcc01; border-color: #ffcc01; }
+    .chip-opt.selecionado .chip-check i { display: block; }
+
+    /* ── Gelo: milestones e contadores por sabor ── */
+    .gelo-milestone {
+      flex: 1; background: #f5f5f5; border: 1.5px solid #ddd;
+      border-radius: 10px; padding: 8px 4px; text-align: center;
+      font-family: 'Poppins', sans-serif;
+      transition: border-color .15s, background .15s;
+    }
+    .gelo-milestone.active { border-color: #ffcc01; background: #fffbe6; }
+    .gelo-cnt-btn {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: #ffcc01; border: none;
+      font-size: 18px; font-weight: 700; line-height: 1;
+      cursor: pointer; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Poppins', sans-serif;
+    }
+    .gelo-cnt-btn:disabled { opacity: .4; cursor: default; }
+
+    /* ── Order Bump badge buttons ── */
+    .ob-badge-btn {
+      flex: 1;
+      background: #f5f5f5;
+      border: 1.5px solid #ddd;
+      border-radius: 10px;
+      padding: 8px 4px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px; font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      line-height: 1.3;
+    }
+    .ob-badge-btn.active { border-color: #ffcc01; background: #fffbe6; }
+    .ob-badge-price { color: #077c22; font-size: 11px; font-weight: 600; }
+
+    /* ── Chip com preço (segunda garrafa) ── */
+    .chip-text-wrap { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .chip-price-tag { font-size: 12px; color: #077c22; font-weight: 700; }
+
+    /* ── Upgrade bump card ── */
+    .upgrade-bump-card {
+      margin: 8px 12px 0;
+      border: 1.5px solid #e0e0e0;
+      border-radius: 14px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .upgrade-bump-header {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px 10px;
+    }
+    .upgrade-bump-img {
+      width: 52px; height: 52px; border-radius: 8px;
+      object-fit: cover; flex-shrink: 0; background: #f2f2f2;
+    }
+    .upgrade-bump-info { flex: 1; min-width: 0; }
+    .upgrade-bump-title { font-size: 13px; font-weight: 700; color: #1a1a1a; line-height: 1.3; }
+    .upgrade-bump-sub   { font-size: 12px; color: #666; margin-top: 2px; line-height: 1.3; }
+    .upgrade-bump-price { text-align: right; flex-shrink: 0; }
+    .upgrade-bump-price-old { font-size: 11px; color: #aaa; text-decoration: line-through; }
+    .upgrade-bump-price-new { font-size: 15px; font-weight: 700; color: #077c22; }
+    .upgrade-bump-btn {
+      width: 100%; background: #ffcc01; color: #1a1a1a;
+      border: none; border-top: 1.5px solid rgba(0,0,0,.07);
+      padding: 10px; font-family: 'Poppins', sans-serif;
+      font-size: 13px; font-weight: 700; cursor: pointer; letter-spacing: -.2px;
+      transition: background .15s;
+    }
+    .upgrade-bump-btn:active { background: #f5c200; }
+
+    /* ── Popup combo upgrade ── */
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to   { transform: translateY(0); }
+    }
+    .combo-popup-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.55);
+      z-index: 999;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .combo-popup-sheet {
+      background: #fff;
+      border-radius: 24px 24px 0 0;
+      padding: 24px 16px 36px;
+      width: 100%; max-width: 390px;
+      animation: slideUp .3s ease;
+      position: relative;
+    }
+    .combo-popup-close {
+      position: absolute; top: 14px; right: 16px;
+      width: 30px; height: 30px; border: none;
+      background: rgba(0,0,0,.07); border-radius: 50%;
+      font-size: 18px; line-height: 1; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; color: #333;
+    }
+    .combo-popup-btn-yes {
+      width: 100%; background: #ffcc01; color: #1a1a1a;
+      border: none; border-radius: 24px; padding: 13px;
+      font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14px;
+      cursor: pointer; margin-bottom: 10px; transition: background .15s;
+    }
+    .combo-popup-btn-no {
+      width: 100%; background: none; border: none; color: #888;
+      font-family: 'Poppins', sans-serif; font-size: 14px; cursor: pointer; padding: 4px;
+    }
+
+    /* ── Compact flavor chips (Jack / sabores) ── */
+    .chips-wrap-row { display: flex; gap: 8px; padding: 12px; }
+    .chip-opt-flavor {
+      display: flex; flex: 1; flex-direction: column; align-items: center;
+      justify-content: center; text-align: center; gap: 4px;
+      padding: 10px 6px; min-width: 0; margin-bottom: 0;
+    }
+    .chip-opt-flavor .chip-img { width: 52px; height: 52px; }
+    .chip-opt-flavor .chip-label { font-size: 11px; line-height: 1.2; }
+    .chip-opt-flavor .chip-check { margin-top: 2px; width: 18px; height: 18px; }
+    .chip-opt-flavor .chip-check i { font-size: 9px !important; }
+
+    /* ── Spacer e footer ── */
+    .pd-spacer { height: 155px; }
+    .pd-addon-detail {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #888;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #eee;
+    }
+    .pd-footer {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 390px;
+      background: #fff;
+      border-top: 1px solid #eee;
+      padding: 12px 16px;
+      box-sizing: border-box;
+    }
+    .pd-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .pd-total-label { font-size: 13px; color: #888; }
+    .pd-total-val { font-size: 16px; font-weight: 700; }
+    .pd-add-btn {
+      width: 100%;
+      background: #ffcc01;
+      color: #1a1a1a;
+      border: none;
+      border-radius: 24px;
+      padding: 15px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: opacity .2s;
+    }
+    .pd-add-btn:disabled { opacity: .5; cursor: default; }
+  </style>
+  <script src="js/track.js?v=20270101d"></script>
+</head>
+<body>
+
+  <div class="pd-header">
+    <button class="pd-back" onclick="window.history.back()"><i class="fa fa-arrow-left"></i></button>
+    <span class="pd-header-title" id="pd-header-title">Detalhes do produto</span>
+  </div>
+
+  <!-- Card do produto -->
+  <div class="pd-card">
+    <div class="pd-img-wrap">
+      <img id="pd-img" src="" alt="">
+    </div>
+    <div class="pd-info">
+      <div class="pd-nome" id="pd-nome"></div>
+      <div class="pd-desc" id="pd-desc"></div>
+      <div class="pd-preco-antigo" id="pd-preco-antigo"></div>
+      <div class="pd-preco" id="pd-preco"></div>
+    </div>
+  </div>
+
+  <!-- Popup Combo Upgrade — aparece ao carregar garrafas com combo disponível -->
+  <div id="combo-upgrade-overlay" class="combo-popup-overlay">
+    <div class="combo-popup-sheet">
+      <button class="combo-popup-close" onclick="fecharPopupCombo()">×</button>
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
+        <img id="popup-combo-img" src="" alt="Combo" style="width:72px;height:72px;border-radius:12px;object-fit:cover;background:#f2f2f2;flex-shrink:0">
+        <div>
+          <div style="font-size:15px;font-weight:700;color:#1a1a1a;margin-bottom:4px">Transforme em Combo!</div>
+          <div id="popup-bump-sub" style="font-size:13px;color:#555;line-height:1.4"></div>
+          <div style="margin-top:8px;display:flex;align-items:baseline;gap:8px">
+            <span id="popup-preco-antigo" style="font-size:13px;color:#aaa;text-decoration:line-through"></span>
+            <span id="popup-preco-novo" style="font-size:20px;font-weight:700;color:#077c22"></span>
+          </div>
+        </div>
+      </div>
+      <button class="combo-popup-btn-yes" onclick="upgradeParaCombo()">🔥 Sim, quero o Combo!</button>
+      <button class="combo-popup-btn-no" onclick="fecharPopupCombo()">Não, obrigado</button>
+    </div>
+  </div>
+
+  <!-- Seção Jack Daniel's — visível apenas se whisky=jack -->
+  <div class="pd-section" id="sec-jack" style="display:none">
+    <div class="sec-header sec-header-flex">
+      <div class="sec-header-left">
+        <div>
+          <div class="sec-title">Escolha seu Jack Daniel's</div>
+          <div class="sec-sub">Escolha 1 opção</div>
+        </div>
+      </div>
+      <span class="sec-badge-req">obrigatório</span>
+    </div>
+    <div class="chips-wrap">
+      <div class="chip-opt" data-group="whisky-var" data-value="Original Nº7" onclick="selecionarChip(this)">
+        <img class="chip-img" src="images/jack-original.webp" alt="Original Nº7">
+        <span class="chip-label">Original Nº7</span>
+        <div class="chip-check"><i class="fa fa-check" style="font-size:11px;color:#1a1a1a"></i></div>
+      </div>
+      <div class="chip-opt" data-group="whisky-var" data-value="Maçã Verde" onclick="selecionarChip(this)">
+        <img class="chip-img" src="images/jack-maca.webp" alt="Maçã Verde">
+        <span class="chip-label">Maçã Verde</span>
+        <div class="chip-check"><i class="fa fa-check" style="font-size:11px;color:#1a1a1a"></i></div>
+      </div>
+      <div class="chip-opt" data-group="whisky-var" data-value="Mel (Honey)" onclick="selecionarChip(this)">
+        <img class="chip-img" src="images/jack-mel.webp" alt="Mel (Honey)">
+        <span class="chip-label">Mel (Honey)</span>
+        <div class="chip-check"><i class="fa fa-check" style="font-size:11px;color:#1a1a1a"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Segunda garrafa com desconto — visível só para combos -->
+  <div class="pd-section" id="sec-segunda">
+    <div class="sec-header sec-header-flex">
+      <div class="sec-header-left">
+        <div>
+          <div class="sec-title">Segunda garrafa com desconto</div>
+          <div class="sec-sub">Preço exclusivo · adicione ao mesmo pedido</div>
+        </div>
+      </div>
+      <span class="sec-badge-opt">opcional</span>
+    </div>
+    <div class="chips-wrap" id="segunda-chips"></div>
+    <!-- Sabor da 2ª garrafa Jack — só aparece quando Jack é selecionado -->
+    <div id="segunda-jack-sabor" style="display:none;border-top:0.5px solid #eee">
+      <div style="padding:12px 12px 4px">
+        <div style="font-size:11px;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:.3px">Sabor da 2ª garrafa</div>
+      </div>
+      <div class="chips-wrap" style="padding-top:4px">
+        <div class="chip-opt" data-group="segunda-jack" data-value="Original Nº7" onclick="selecionarChip(this)">
+          <img class="chip-img" src="images/jack-original.webp" alt="Original Nº7">
+          <span class="chip-label">Original Nº7</span>
+          <div class="chip-check"><i class="fa fa-check" style="font-size:11px;color:#1a1a1a"></i></div>
+        </div>
+        <div class="chip-opt" data-group="segunda-jack" data-value="Maçã Verde" onclick="selecionarChip(this)">
+          <img class="chip-img" src="images/jack-maca.webp" alt="Maçã Verde">
+          <span class="chip-label">Maçã Verde</span>
+          <div class="chip-check"><i class="fa fa-check" style="font-size:11px;color:#1a1a1a"></i></div>
+        </div>
+        <div class="chip-opt" data-group="segunda-jack" data-value="Mel (Honey)" onclick="selecionarChip(this)">
+          <img class="chip-img" src="images/jack-mel.webp" alt="Mel (Honey)">
+          <span class="chip-label">Mel (Honey)</span>
+          <div class="chip-check"><i class="fa fa-check" style="font-size:11px;color:#1a1a1a"></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seção Red Bull — visível só para combos -->
+  <div class="pd-section" id="sec-redbull" style="display:none">
+    <div class="sec-header sec-header-flex">
+      <div class="sec-header-left">
+        <div>
+          <div class="sec-title">Escolha seu Red Bull</div>
+          <div class="sec-sub">Escolha 1 sabor para as 6 latas, ou 2 sabores (3 de cada)</div>
+        </div>
+      </div>
+      <span class="sec-badge-req">obrigatório</span>
+    </div>
+    <!-- Quantidade de Red Bull -->
+    <div style="padding:12px 12px 4px">
+      <div style="font-size:11px;color:#888;font-weight:600;margin-bottom:7px;text-transform:uppercase;letter-spacing:.3px">Quantidade</div>
+      <div style="display:flex;gap:7px">
+        <button class="ob-badge-btn active" data-rb-qty="6" onclick="setRbQty(6)">6x<span style="font-size:10px;font-weight:400;display:block">padrão</span><span class="ob-badge-price">incluso</span></button>
+        <button class="ob-badge-btn" data-rb-qty="12" onclick="setRbQty(12)">12x<span style="font-size:10px;font-weight:400;display:block">+6 un.</span><span class="ob-badge-price">R$ 25,00</span></button>
+        <button class="ob-badge-btn" data-rb-qty="18" onclick="setRbQty(18)">18x<span style="font-size:10px;font-weight:400;display:block">+12 un.</span><span class="ob-badge-price">R$ 45,00</span></button>
+        <button class="ob-badge-btn" data-rb-qty="24" onclick="setRbQty(24)">24x<span style="font-size:10px;font-weight:400;display:block">+18 un.</span><span class="ob-badge-price">R$ 55,00</span></button>
+      </div>
+      <div style="font-size:11px;color:#888;font-weight:600;margin-top:14px;margin-bottom:0;text-transform:uppercase;letter-spacing:.3px">Sabor</div>
+    </div>
+    <div class="chips-wrap">
+      <div class="chip-opt" data-group="redbull" data-value="Tradicional" onclick="selecionarChip(this)">
+        <img class="chip-img" src="images/rb-tradicional.webp" alt="Tradicional">
+        <span class="chip-label">Tradicional</span>
+        <div class="chip-check"><i class="fa fa-check" style="font-size:11px;color:#1a1a1a"></i></div>
+      </div>
+      <div class="chip-opt" data-group="redbull" data-value="Zero" onclick="selecionarChip(this)">
+        <img class="chip-img" src="images/rb-zero.webp" alt="Zero">
+        <span class="chip-label">Zero</span>
+        <div class="chip-check"><i class="fa fa-check" style="font-size:11px;color:#1a1a1a"></i></div>
+      </div>
+      <div class="chip-opt" data-group="redbull" data-value="Tropical" onclick="selecionarChip(this)">
+        <img class="chip-img" src="images/rb-tropical.webp" alt="Tropical">
+        <span class="chip-label">Tropical</span>
+        <div class="chip-check"><i class="fa fa-check" style="font-size:11px;color:#1a1a1a"></i></div>
+      </div>
+      <div class="chip-opt" data-group="redbull" data-value="Melancia" onclick="selecionarChip(this)">
+        <img class="chip-img" src="images/rb-melancia.webp" alt="Melancia">
+        <span class="chip-label">Melancia</span>
+        <div class="chip-check"><i class="fa fa-check" style="font-size:11px;color:#1a1a1a"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2ª Garrafa Upsell — só para garrafas -->
+  <div class="pd-section" id="sec-upsell-garrafa" style="display:none">
+    <div class="sec-header sec-header-flex">
+      <div class="sec-header-left">
+        <div>
+          <div class="sec-title">Leve a 2ª garrafa e ganhe 3x Red Bull grátis!</div>
+        </div>
+      </div>
+      <span class="sec-badge-opt">opcional</span>
+    </div>
+    <div class="chips-wrap" id="upsell-garrafa-chips"></div>
+  </div>
+
+  <!-- Red Bull upsell — seção separada, sempre visível em garrafas -->
+  <div class="pd-section" id="sec-upsell-rb" style="display:none">
+    <div class="sec-header sec-header-flex">
+      <div class="sec-header-left">
+        <div>
+          <div class="sec-title">Adicionar Red Bull</div>
+          <div class="sec-sub"><span style="color:#077c22;font-weight:600">R$ 6,00/un</span> · desconto por quantidade</div>
+        </div>
+      </div>
+      <span class="sec-badge-opt">opcional</span>
+    </div>
+    <div style="padding:12px 12px 4px">
+      <div style="display:flex;gap:6px;margin-bottom:8px">
+        <div class="gelo-milestone" id="upsell-rb-m3" data-min="3">
+          <div style="font-size:12px;font-weight:700">3 un.</div>
+          <div id="upsell-rb-m3-price" style="font-size:11px;color:#077c22;font-weight:600">grátis</div>
+          <div id="upsell-rb-m3-unit" style="font-size:10px;color:#333">R$ 0,00/un</div>
+        </div>
+        <div class="gelo-milestone" id="upsell-rb-m6" data-min="6">
+          <div style="font-size:12px;font-weight:700">6 un.</div>
+          <div id="upsell-rb-m6-price" style="font-size:11px;color:#077c22;font-weight:600">R$ 18,00</div>
+          <div id="upsell-rb-m6-unit" style="font-size:10px;color:#333">R$ 6,00/un</div>
+        </div>
+        <div class="gelo-milestone" id="upsell-rb-m12" data-min="12">
+          <div style="font-size:12px;font-weight:700">12 un.</div>
+          <div id="upsell-rb-m12-price" style="font-size:11px;color:#077c22;font-weight:600">R$ 45,00</div>
+          <div id="upsell-rb-m12-unit" style="font-size:10px;color:#333">R$ 4,00/un</div>
+        </div>
+      </div>
+      <div id="upsell-rb-rows">
+        <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f5f5f5">
+          <img class="chip-img" src="images/rb-tradicional.webp" alt="Tradicional">
+          <span style="flex:1;font-size:13px;font-weight:600">Tradicional</span>
+          <div style="display:flex;align-items:center;gap:10px">
+            <button class="gelo-cnt-btn" onclick="changeUpsellRbQty('trad',-1)">−</button>
+            <span id="upsell-rb-cnt-trad" style="min-width:18px;text-align:center;font-size:15px;font-weight:700">0</span>
+            <button class="gelo-cnt-btn" onclick="changeUpsellRbQty('trad',1)">+</button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f5f5f5">
+          <img class="chip-img" src="images/rb-zero.webp" alt="Zero">
+          <span style="flex:1;font-size:13px;font-weight:600">Zero</span>
+          <div style="display:flex;align-items:center;gap:10px">
+            <button class="gelo-cnt-btn" onclick="changeUpsellRbQty('zero',-1)">−</button>
+            <span id="upsell-rb-cnt-zero" style="min-width:18px;text-align:center;font-size:15px;font-weight:700">0</span>
+            <button class="gelo-cnt-btn" onclick="changeUpsellRbQty('zero',1)">+</button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f5f5f5">
+          <img class="chip-img" src="images/rb-tropical.webp" alt="Tropical">
+          <span style="flex:1;font-size:13px;font-weight:600">Tropical</span>
+          <div style="display:flex;align-items:center;gap:10px">
+            <button class="gelo-cnt-btn" onclick="changeUpsellRbQty('trop',-1)">−</button>
+            <span id="upsell-rb-cnt-trop" style="min-width:18px;text-align:center;font-size:15px;font-weight:700">0</span>
+            <button class="gelo-cnt-btn" onclick="changeUpsellRbQty('trop',1)">+</button>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:8px 0">
+          <img class="chip-img" src="images/rb-melancia.webp" alt="Melancia">
+          <span style="flex:1;font-size:13px;font-weight:600">Melancia</span>
+          <div style="display:flex;align-items:center;gap:10px">
+            <button class="gelo-cnt-btn" onclick="changeUpsellRbQty('mel',-1)">−</button>
+            <span id="upsell-rb-cnt-mel" style="min-width:18px;text-align:center;font-size:15px;font-weight:700">0</span>
+            <button class="gelo-cnt-btn" onclick="changeUpsellRbQty('mel',1)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Totalizador RB -->
+    <div id="upsell-rb-total-row" style="display:none;margin:4px 12px 12px;padding:10px 12px;background:#f9f9f9;border-radius:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:13px;color:#555;font-family:'Poppins',sans-serif" id="upsell-rb-total-label">0 unidades</span>
+        <div style="text-align:right">
+          <div style="font-size:14px;font-weight:700;color:#077c22;font-family:'Poppins',sans-serif" id="upsell-rb-total-val">R$ 0,00</div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+  <!-- Seção Gelo de Coco — combos sempre, garrafas quando garrafa init -->
+  <div class="pd-section" id="sec-gelo" style="display:none">
+    <div class="sec-header sec-header-flex">
+      <div class="sec-header-left">
+        <div>
+          <div class="sec-title">Gelo de Coco - Coco Leve</div>
+          <div class="sec-sub"><span style="color:#077c22;font-weight:600">R$ 5,00/un</span> · desconto por quantidade</div>
+        </div>
+      </div>
+      <span class="sec-badge-opt">opcional</span>
+    </div>
+    <div style="padding:12px 12px 8px">
+      <div style="font-size:11px;color:#888;font-weight:600;margin-bottom:7px;text-transform:uppercase;letter-spacing:.3px">Desconto por quantidade</div>
+      <div style="display:flex;gap:6px">
+        <div class="gelo-milestone" data-min="3"><div style="font-size:12px;font-weight:700">3 un.</div><div style="font-size:11px;color:#077c22;font-weight:600">R$ 13,00</div><div style="font-size:10px;color:#333">R$ 4,00/un</div></div>
+        <div class="gelo-milestone" data-min="6"><div style="font-size:12px;font-weight:700">6 un.</div><div style="font-size:11px;color:#077c22;font-weight:600">R$ 23,00</div><div style="font-size:10px;color:#333">R$ 4,00/un</div></div>
+        <div class="gelo-milestone" data-min="12"><div style="font-size:12px;font-weight:700">12 un.</div><div style="font-size:11px;color:#077c22;font-weight:600">R$ 41,00</div><div style="font-size:10px;color:#333">R$ 3,00/un</div></div>
+      </div>
+    </div>
+    <div style="padding:0 12px 4px">
+      <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f0f0f0"><img class="chip-img" src="images/gelo-coco-padrao.webp" alt="Sabor Coco"><span style="flex:1;font-size:13px;font-weight:600">Sabor Coco</span><div style="display:flex;align-items:center;gap:10px"><button class="gelo-cnt-btn" onclick="changeGeloFlavQty('coco',-1)">−</button><span id="gelo-cnt-coco" style="min-width:18px;text-align:center;font-size:15px;font-weight:700">0</span><button class="gelo-cnt-btn" onclick="changeGeloFlavQty('coco',1)">+</button></div></div>
+      <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f0f0f0"><img class="chip-img" src="images/gelo-maca.webp" alt="Sabor Maçã Verde"><span style="flex:1;font-size:13px;font-weight:600">Sabor Maçã Verde</span><div style="display:flex;align-items:center;gap:10px"><button class="gelo-cnt-btn" onclick="changeGeloFlavQty('maca',-1)">−</button><span id="gelo-cnt-maca" style="min-width:18px;text-align:center;font-size:15px;font-weight:700">0</span><button class="gelo-cnt-btn" onclick="changeGeloFlavQty('maca',1)">+</button></div></div>
+      <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f0f0f0"><img class="chip-img" src="images/gelo-melancia.webp" alt="Sabor Melancia"><span style="flex:1;font-size:13px;font-weight:600">Sabor Melancia</span><div style="display:flex;align-items:center;gap:10px"><button class="gelo-cnt-btn" onclick="changeGeloFlavQty('melancia',-1)">−</button><span id="gelo-cnt-melancia" style="min-width:18px;text-align:center;font-size:15px;font-weight:700">0</span><button class="gelo-cnt-btn" onclick="changeGeloFlavQty('melancia',1)">+</button></div></div>
+      <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f0f0f0"><img class="chip-img" src="images/gelo-morango.webp" alt="Sabor Morango"><span style="flex:1;font-size:13px;font-weight:600">Sabor Morango</span><div style="display:flex;align-items:center;gap:10px"><button class="gelo-cnt-btn" onclick="changeGeloFlavQty('morango',-1)">−</button><span id="gelo-cnt-morango" style="min-width:18px;text-align:center;font-size:15px;font-weight:700">0</span><button class="gelo-cnt-btn" onclick="changeGeloFlavQty('morango',1)">+</button></div></div>
+      <div style="display:flex;align-items:center;gap:10px;padding:10px 0"><img class="chip-img" src="images/gelo-maracuja.webp" alt="Sabor Maracujá"><span style="flex:1;font-size:13px;font-weight:600">Sabor Maracujá</span><div style="display:flex;align-items:center;gap:10px"><button class="gelo-cnt-btn" onclick="changeGeloFlavQty('maracuja',-1)">−</button><span id="gelo-cnt-maracuja" style="min-width:18px;text-align:center;font-size:15px;font-weight:700">0</span><button class="gelo-cnt-btn" onclick="changeGeloFlavQty('maracuja',1)">+</button></div></div>
+    </div>
+    <div id="gelo-total-row" style="display:none;margin:4px 12px 12px;padding:10px 12px;background:#f9f9f9;border-radius:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:13px;color:#555;font-family:'Poppins',sans-serif" id="gelo-total-label">0 unidades</span>
+        <div style="font-size:14px;font-weight:700;color:#077c22;font-family:'Poppins',sans-serif" id="gelo-total-val">R$ 0,00</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seção Observações -->
+  <div class="pd-section">
+    <div class="sec-header sec-header-flex">
+      <div class="sec-header-left">
+        <div>
+          <div class="sec-title">Observações do pedido</div>
+          <div class="sec-sub">Algum detalhe pra entrega? Conta pra gente.</div>
+        </div>
+      </div>
+      <span class="sec-badge-opt">opcional</span>
+    </div>
+    <div style="padding: 12px;">
+      <textarea id="pd-obs" placeholder="Ex: deixar na portaria, sem gelo, tocar a campainha..."
+        style="width:100%;box-sizing:border-box;padding:12px 14px;font-family:'Poppins',sans-serif;
+        font-size:14px;border:1.5px solid #eee;border-radius:12px;background:#fff;color:#1a1a1a;
+        outline:none;resize:vertical;min-height:80px;max-height:160px;"
+        maxlength="200"></textarea>
+      <div style="font-size:11px;color:#aaa;margin-top:4px;text-align:right;">
+        <span id="pd-obs-count">0</span>/200
+      </div>
+    </div>
+  </div>
+
+  <div class="pd-spacer"></div>
+
+  <!-- Botão fixo no rodapé -->
+  <div class="pd-footer">
+    <div class="pd-addon-detail" id="addon-detail" style="display:none">
+      <span id="addon-detail-label"></span>
+      <span id="addon-detail-val"></span>
+    </div>
+    <div class="pd-total-row">
+      <span class="pd-total-label">Total do pedido</span>
+      <span class="pd-total-val" id="total-display">R$ 0,00</span>
+    </div>
+    <button class="pd-add-btn" id="btn-adicionar" onclick="adicionarCarrinho()" disabled>
+      Selecione o sabor do Red Bull
+    </button>
+  </div>
+
+  <script src="js/produtos.js"></script>
+  <script src="js/carrinho-data.js"></script>
+  <script>
+    (function() {
+      var params = new URLSearchParams(window.location.search);
+      var utmKeys = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid'];
+      var utms = {}, found = false;
+      utmKeys.forEach(function(k) {
+        if (params.get(k)) { utms[k] = params.get(k); found = true; }
+      });
+      if (found) sessionStorage.setItem('ze_utms', JSON.stringify(utms));
+    })();
+
+    var urlParams = new URLSearchParams(location.search);
+    var produtoId = parseInt(urlParams.get('id'));
+    var isJack    = urlParams.get('whisky') === 'jack';
+    var produto   = (typeof PRODUTOS !== 'undefined')
+      ? PRODUTOS.find(function(p) { return p.id === produtoId; })
+      : null;
+
+    if (!produto) {
+      window.location.replace('index.html');
+    } else {
+      /* ── Preenche card do produto ── */
+      document.title = produto.nome + ' - Zé Delivery';
+      document.getElementById('pd-img').src = produto.img;
+      document.getElementById('pd-img').alt = produto.nome;
+      document.getElementById('pd-nome').textContent = produto.nome;
+      document.getElementById('pd-header-title').textContent = produto.nome;
+      document.getElementById('pd-desc').textContent = produto.desc;
+      document.getElementById('pd-preco-antigo').textContent =
+        'R$ ' + produto.precoAntigo.toFixed(2).replace('.', ',');
+      document.getElementById('pd-preco').textContent =
+        'R$ ' + produto.preco.toFixed(2).replace('.', ',');
+
+      /* Exibe seção Jack se for produto Jack */
+      if (isJack) document.getElementById('sec-jack').style.display = '';
+
+      /* ── Visibilidade por categoria ── */
+      var isCombo   = produto.categoria === 'combo';
+      var isGarrafa = produto.categoria === 'garrafa';
+      var isFardo   = produto.categoria === 'fardo';
+
+      if (isCombo) {
+        document.getElementById('sec-redbull').style.display = '';
+        document.getElementById('sec-gelo').style.display = '';
+      }
+
+      var rbQtyBase  = produto.rbQty || 6;
+      var rbQtyTotal = rbQtyBase;
+      var rbMetade   = rbQtyBase / 2;
+
+      var rbExtraMap = { 6: 0, 12: 25, 18: 45, 24: 55 };
+
+      /* ── Mapa garrafa → combo de 6 RB (precisa estar antes do if isGarrafa) ── */
+      var garrafaToComboMap = {
+        25: { id:1,  img:'images/img2.webp'  },
+        27: { id:2,  img:'images/img3.webp'  },
+        28: { id:3,  img:'images/img4.webp'  },
+        29: { id:4,  img:'images/img5.webp'  },
+        31: { id:38, img:'images/img6.webp'  }
+      };
+
+      var comboGarrafaMap = {
+        1:  { nome: 'Red Label 1L',           preco: 40, img: 'images/garrafa-red-label.webp'   },
+        9:  { nome: 'Red Label 1L',           preco: 40, img: 'images/garrafa-red-label.webp'   },
+        10: { nome: 'Red Label 1L',           preco: 40, img: 'images/garrafa-red-label.webp'   },
+        2:  { nome: "Jack Daniel's 1L",       preco: 60, img: 'images/garrafa-jack.webp'         },
+        11: { nome: "Jack Daniel's 1L",       preco: 60, img: 'images/garrafa-jack.webp'         },
+        12: { nome: "Jack Daniel's 1L",       preco: 60, img: 'images/garrafa-jack.webp'         },
+        3:  { nome: "Buchanan's 12 Anos 1L",  preco: 70, img: 'images/garrafa-buchanans.webp'   },
+        13: { nome: "Buchanan's 12 Anos 1L",  preco: 70, img: 'images/garrafa-buchanans.webp'   },
+        14: { nome: "Buchanan's 12 Anos 1L",  preco: 70, img: 'images/garrafa-buchanans.webp'   },
+        4:  { nome: "Ballantine's 1L",        preco: 30, img: 'images/garrafa-ballantines.webp' },
+        15: { nome: "Ballantine's 1L",        preco: 30, img: 'images/garrafa-ballantines.webp' },
+        16: { nome: "Ballantine's 1L",        preco: 30, img: 'images/garrafa-ballantines.webp' },
+        38: { nome: 'Old Parr 1L',            preco: 72, img: 'images/garrafa-old-parr.webp'    }
+      };
+
+      if (isCombo) {
+        var secSub = document.querySelector('#sec-redbull .sec-sub');
+        if (secSub) secSub.textContent =
+          'Escolha 1 sabor para as ' + rbQtyBase + ' latas, ou 2 sabores (' + rbMetade + ' de cada)';
+
+        /* Popula chips da segunda garrafa dinamicamente */
+        var garrafaInfo = comboGarrafaMap[produto.id];
+        if (garrafaInfo) {
+          var segChips = document.getElementById('segunda-chips');
+          if (segChips) {
+            segChips.innerHTML =
+              '<div class="chip-opt" data-group="segunda"' +
+              ' data-value="' + garrafaInfo.nome + '"' +
+              ' data-preco="' + garrafaInfo.preco + '"' +
+              ' data-img="' + garrafaInfo.img + '"' +
+              ' onclick="selecionarChip(this)">' +
+              '<img class="chip-img" src="' + garrafaInfo.img + '" alt="' + garrafaInfo.nome + '">' +
+              '<div class="chip-text-wrap">' +
+              '<span class="chip-label">' + garrafaInfo.nome + '</span>' +
+              '<span class="chip-price-tag">+R$ ' + garrafaInfo.preco.toFixed(2).replace('.', ',') + '</span>' +
+              '</div>' +
+              '<div class="chip-check"><i class="fa fa-check" style="font-size:11px;color:#1a1a1a"></i></div>' +
+              '</div>';
+          }
+        } else {
+          document.getElementById('sec-segunda').style.display = 'none';
+        }
+      } else {
+        document.getElementById('sec-segunda').style.display = 'none';
+      }
+
+      /* ── Init garrafas: popup de combo + chips da 2ª garrafa ── */
+      if (isGarrafa) {
+        /* Popup combo upgrade */
+        var _comboUpgrEntry = garrafaToComboMap[produto.id];
+        if (_comboUpgrEntry) {
+          var _comboPr = PRODUTOS.find(function(p) { return p.id === _comboUpgrEntry.id; });
+          if (_comboPr) {
+            var _diff = _comboPr.preco - produto.preco;
+            document.getElementById('popup-combo-img').src = _comboUpgrEntry.img;
+            document.getElementById('popup-bump-sub').innerHTML =
+              'Adicione 6x Red Bull<br>por apenas <strong>+R$ ' + _diff.toFixed(2).replace('.', ',') + '</strong>';
+            document.getElementById('popup-preco-antigo').textContent =
+              'R$ ' + _comboPr.precoAntigo.toFixed(2).replace('.', ',');
+            document.getElementById('popup-preco-novo').textContent =
+              'R$ ' + _comboPr.preco.toFixed(2).replace('.', ',');
+            /* Abre popup com pequeno delay */
+            setTimeout(function() {
+              var overlay = document.getElementById('combo-upgrade-overlay');
+              overlay.style.display = 'flex';
+            }, 700);
+          }
+        }
+
+        /* Família de chips (prioridade de exibição) */
+        var _allGarrafas = PRODUTOS.filter(function(p) { return p.categoria === 'garrafa'; });
+        var _priorityChips;
+
+        if (produto.id === 27) {
+          /* Jack Daniel's: mostrar 3 sabores como chips separados */
+          _priorityChips = [
+            { id:27, nome:"Jack Daniel's Original Nº7", preco:60, img:'images/jack-original.webp', sabor:'Original Nº7'  },
+            { id:27, nome:"Jack Daniel's Maçã Verde",    preco:60, img:'images/jack-maca.webp',    sabor:'Maçã Verde'    },
+            { id:27, nome:"Jack Daniel's Mel (Honey)",   preco:60, img:'images/jack-mel.webp',     sabor:'Mel (Honey)'   }
+          ];
+        } else if (produto.id === 25 || produto.id === 26) {
+          /* Família Johnnie Walker: Red Label + Black Label */
+          var _jwIds = produto.id === 25 ? [25, 26] : [26, 25];
+          _priorityChips = _jwIds.map(function(id) {
+            return _allGarrafas.find(function(p) { return p.id === id; });
+          }).filter(Boolean);
+        } else {
+          /* Demais: apenas o produto atual primeiro */
+          _priorityChips = [produto];
+        }
+
+        /* Remaining: todas exceto as já nos chips de prioridade */
+        var _priorityIds = _priorityChips.map(function(c) { return c.id; });
+        var _garrafasRest = _allGarrafas.filter(function(g) {
+          return _priorityIds.indexOf(g.id) === -1;
+        });
+        var _restPage = (_priorityChips.length === 1) ? 2 : 0;
+
+        function _chipHtml(g) {
+          return '<div class="chip-opt" data-group="upsell-garrafa"' +
+            ' data-id="' + g.id + '"' +
+            (g.sabor ? ' data-sabor="' + g.sabor.replace(/"/g, '&quot;') + '"' : '') +
+            ' data-value="' + g.nome.replace(/"/g, '&quot;') + '"' +
+            ' data-preco="' + g.preco + '"' +
+            ' data-img="' + g.img + '"' +
+            ' onclick="selecionarChip(this)">' +
+            '<img class="chip-img" src="' + g.img + '" alt="' + g.nome + '">' +
+            '<div class="chip-text-wrap">' +
+            '<span class="chip-label">' + g.nome + '</span>' +
+            '<span class="chip-price-tag">R$ ' + g.preco.toFixed(2).replace('.', ',') + '</span>' +
+            '</div>' +
+            '<div class="chip-check"><i class="fa fa-check" style="font-size:11px;color:#1a1a1a"></i></div>' +
+            '</div>';
+        }
+
+        function _flavorChipHtml(g) {
+          var display = g.sabor || g.nome.replace("Jack Daniel's ", '');
+          return '<div class="chip-opt chip-opt-flavor" data-group="upsell-garrafa"' +
+            ' data-id="' + g.id + '"' +
+            ' data-sabor="' + (g.sabor || '').replace(/"/g, '&quot;') + '"' +
+            ' data-value="' + g.nome.replace(/"/g, '&quot;') + '"' +
+            ' data-preco="' + g.preco + '"' +
+            ' data-img="' + g.img + '"' +
+            ' onclick="selecionarChip(this)">' +
+            '<img class="chip-img" src="' + g.img + '" alt="' + display + '">' +
+            '<span class="chip-label">' + display + '</span>' +
+            '<div class="chip-check"><i class="fa fa-check" style="font-size:9px;color:#1a1a1a"></i></div>' +
+            '</div>';
+        }
+
+        var _mostrarMaisLink = '<div onclick="mostrarMaisUpsell()" style="' +
+          'padding:10px 12px;color:#ffcc01;font-weight:700;font-size:13px;cursor:pointer">' +
+          'Mostrar mais opções</div>';
+
+        function renderUpsellChips() {
+          var html = '';
+          var visible = _priorityChips.concat(_garrafasRest.slice(0, _restPage));
+          html = visible.map(_chipHtml).join('');
+
+          var remaining = _garrafasRest.length - _restPage;
+          if (remaining > 0) html += _mostrarMaisLink;
+
+          document.getElementById('upsell-garrafa-chips').innerHTML = html;
+
+          /* Re-marcar selecionado */
+          if (upsellGarrafa) {
+            var sel = upsellGarrafa.sabor
+              ? document.querySelector('.chip-opt[data-group="upsell-garrafa"][data-id="' +
+                  upsellGarrafa.id + '"][data-sabor="' +
+                  upsellGarrafa.sabor.replace(/"/g, '&quot;') + '"]')
+              : document.querySelector('.chip-opt[data-group="upsell-garrafa"][data-id="' +
+                  upsellGarrafa.id + '"]:not([data-sabor=""])');
+            if (sel) sel.classList.add('selecionado');
+          }
+        }
+
+        window.mostrarMaisUpsell = function() {
+          _restPage = Math.min(_restPage + 3, _garrafasRest.length);
+          renderUpsellChips();
+        };
+
+        renderUpsellChips();
+        document.getElementById('sec-upsell-garrafa').style.display = '';
+        document.getElementById('sec-upsell-rb').style.display = '';
+        document.getElementById('sec-gelo').style.display = '';
+      }
+
+      /* ── Estado das seleções ── */
+      var rbSabores   = [];
+      var whiskySabor = null;
+      var geloQtys    = { coco: 0, maca: 0, melancia: 0, morango: 0, maracuja: 0 };
+
+      /* ── Order bumps ── */
+      var segundaGarrafaSelecionada = null;
+      var segundaJackSabor = null;
+      var upsellGarrafa = null;
+      var upsellRbQtys  = { trad:0, zero:0, trop:0, mel:0 };
+
+      function upsellRbTotal() {
+        return upsellRbQtys.trad + upsellRbQtys.zero + upsellRbQtys.trop + upsellRbQtys.mel;
+      }
+
+      /* Custo RB: 3 grátis COM garrafa; tiers pagos: 1-3→R$6 / 4-6→R$5 / 7+→R$4 */
+      function getUpsellRbCost(total, hasBottle) {
+        var free = hasBottle ? 3 : 0;
+        var paid = Math.max(0, total - free);
+        if (paid === 0) return 0;
+        var t1 = Math.min(paid, 3) * 6;
+        var t2 = Math.min(Math.max(0, paid - 3), 3) * 5;
+        var t3 = Math.max(0, paid - 6) * 4;
+        return t1 + t2 + t3;
+      }
+
+      function changeUpsellRbQty(key, delta) {
+        var novo = (upsellRbQtys[key] || 0) + delta;
+        if (novo < 0) return;
+        upsellRbQtys[key] = novo;
+        document.getElementById('upsell-rb-cnt-' + key).textContent = novo;
+        updateUpsellRbDisplay();
+        updateTotal();
+        updateBtn();
+      }
+
+      /* Tabela de textos dos milestones em cada estado (COM / SEM garrafa) */
+      var _rbMilestoneData = {
+        3:  { bottle:{ price:'grátis',   unit:'R$ 0,00/un'  }, noBottle:{ price:'R$ 18,00', unit:'R$ 6,00/un' } },
+        6:  { bottle:{ price:'R$ 18,00', unit:'R$ 6,00/un'  }, noBottle:{ price:'R$ 33,00', unit:'R$ 5,00/un' } },
+        12: { bottle:{ price:'R$ 45,00', unit:'R$ 4,00/un'  }, noBottle:{ price:'R$ 57,00', unit:'R$ 4,00/un' } }
+      };
+
+      function updateUpsellRbDisplay() {
+        var total     = upsellRbTotal();
+        var hasBottle = !!upsellGarrafa;
+
+        /* Atualiza textos dos cards de milestone */
+        [3, 6, 12].forEach(function(t) {
+          var d = _rbMilestoneData[t][hasBottle ? 'bottle' : 'noBottle'];
+          var priceEl = document.getElementById('upsell-rb-m' + t + '-price');
+          var unitEl  = document.getElementById('upsell-rb-m' + t + '-unit');
+          if (priceEl) priceEl.textContent = d.price;
+          if (unitEl)  unitEl.textContent  = d.unit;
+        });
+
+        /* Milestone ativo (tier mais alto atingido) */
+        var tiers = [3, 6, 12];
+        var tierAtual = 0;
+        tiers.forEach(function(t) { if (total >= t) tierAtual = t; });
+        tiers.forEach(function(t) {
+          var el = document.getElementById('upsell-rb-m' + t);
+          if (el) el.classList.toggle('active', t === tierAtual && tierAtual > 0);
+        });
+
+        /* Totalizador */
+        var row = document.getElementById('upsell-rb-total-row');
+        if (row) {
+          if (total > 0) {
+            var cost = getUpsellRbCost(total, hasBottle);
+            document.getElementById('upsell-rb-total-label').textContent =
+              total + ' unidade' + (total !== 1 ? 's' : '');
+            document.getElementById('upsell-rb-total-val').textContent =
+              cost === 0 ? 'grátis' : fmt(cost);
+            row.style.display = '';
+          } else {
+            row.style.display = 'none';
+          }
+        }
+      }
+
+      function resetUpsellRb() {
+        upsellRbQtys = { trad:0, zero:0, trop:0, mel:0 };
+        ['trad','zero','trop','mel'].forEach(function(k) {
+          var el = document.getElementById('upsell-rb-cnt-' + k);
+          if (el) el.textContent = '0';
+        });
+        updateUpsellRbDisplay();
+      }
+
+      /* Fecha popup combo */
+      window.fecharPopupCombo = function() {
+        var overlay = document.getElementById('combo-upgrade-overlay');
+        if (overlay) overlay.style.display = 'none';
+      };
+
+      /* ── Init: exibe total e habilita botão para não-combo ── */
+      updateUpsellRbDisplay();
+      updateTotal();
+      updateBtn();
+
+      function fmt(v) { return 'R$ ' + v.toFixed(2).replace('.', ','); }
+
+      function getGeloTotal(qty) {
+        if (qty >= 12) return 41 + (qty - 12) * 3;
+        if (qty >= 6)  return 23 + (qty - 6)  * 3;
+        if (qty >= 3)  return 13 + (qty - 3)  * 4;
+        return qty * 5;
+      }
+
+      function calcTotal() {
+        var total = produto.preco;
+        var gt = geloTotalQty();
+        if (gt > 0) total += getGeloTotal(gt);
+        total += (rbExtraMap[rbQtyTotal] || 0);
+        if (segundaGarrafaSelecionada) total += segundaGarrafaSelecionada.preco;
+        if (upsellGarrafa) total += upsellGarrafa.preco;
+        var _rb = upsellRbTotal();
+        if (_rb > 0) total += getUpsellRbCost(_rb, !!upsellGarrafa);
+        return Math.round(total);
+      }
+
+      function geloTotalQty() {
+        var total = 0;
+        Object.keys(geloQtys).forEach(function(k) { total += geloQtys[k]; });
+        return total;
+      }
+
+      function changeGeloFlavQty(key, delta) {
+        geloQtys[key] = Math.max(0, (geloQtys[key] || 0) + delta);
+        document.getElementById('gelo-cnt-' + key).textContent = geloQtys[key];
+        updateGeloDisplay();
+        updateTotal();
+        updateBtn();
+      }
+
+      function updateGeloDisplay() {
+        var total = geloTotalQty();
+        /* Só o milestone do tier atual fica amarelo */
+        var tiers = [3, 6, 12];
+        var tierAtual = 0;
+        tiers.forEach(function(t) { if (total >= t) tierAtual = t; });
+        document.querySelectorAll('.gelo-milestone').forEach(function(card) {
+          var min = parseInt(card.dataset.min);
+          if (min === tierAtual && tierAtual > 0) {
+            card.classList.add('active');
+          } else {
+            card.classList.remove('active');
+          }
+        });
+        /* Totalizador */
+        var row = document.getElementById('gelo-total-row');
+        if (total > 0) {
+          var preco = getGeloTotal(total);
+          var unitP = preco / total;
+          document.getElementById('gelo-total-label').textContent =
+            total + ' unidade' + (total !== 1 ? 's' : '');
+          document.getElementById('gelo-total-val').textContent = fmt(preco);
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      }
+
+      function atualizarDetalheAddon() {
+        var el = document.getElementById('addon-detail');
+        var gt = geloTotalQty();
+        if (gt === 0) { el.style.display = 'none'; return; }
+        document.getElementById('addon-detail-label').textContent = 'Gelo de Coco Leve × ' + gt;
+        document.getElementById('addon-detail-val').textContent = '+' + fmt(getGeloTotal(gt));
+        el.style.display = 'flex';
+      }
+
+      function updateTotal() {
+        document.getElementById('total-display').textContent = fmt(calcTotal());
+        atualizarDetalheAddon();
+      }
+
+      function updateBtn() {
+        var btn = document.getElementById('btn-adicionar');
+        if (!isCombo) {
+          btn.disabled = false;
+          btn.textContent = 'Adicionar ao carrinho — ' + fmt(calcTotal());
+          return;
+        }
+        if (isJack && !whiskySabor) {
+          btn.disabled = true;
+          btn.textContent = "Escolha seu Jack Daniel's";
+          return;
+        }
+        if (rbSabores.length === 0) {
+          btn.disabled = true;
+          btn.textContent = 'Selecione o sabor do Red Bull';
+          return;
+        }
+        if (isJack && segundaGarrafaSelecionada && !segundaJackSabor) {
+          btn.disabled = true;
+          btn.textContent = 'Escolha o sabor da 2ª garrafa';
+          return;
+        }
+        btn.disabled = false;
+        btn.textContent = 'Adicionar ao carrinho — ' + fmt(calcTotal());
+      }
+
+      function scrollParaSecao(targetId) {
+        var target = document.getElementById(targetId);
+        if (!target) return;
+        var rect = target.getBoundingClientRect();
+        var topo = rect.top + window.pageYOffset - 16;
+        window.scrollTo({ top: topo, behavior: 'smooth' });
+      }
+
+      function atualizarLabelsRedBull() {
+        var metade = rbQtyTotal / 2;
+        document.querySelectorAll('.chip-opt[data-group="redbull"]').forEach(function(c) {
+          var label = c.querySelector('.chip-label');
+          if (!label) return;
+          var original = c.dataset.value;
+          if (rbSabores.length === 1 && c.classList.contains('selecionado')) {
+            label.textContent = rbQtyTotal + 'x ' + original;
+          } else if (rbSabores.length === 2 && c.classList.contains('selecionado')) {
+            label.textContent = metade + 'x ' + original;
+          } else {
+            label.textContent = original;
+          }
+        });
+      }
+
+      function selecionarChip(el) {
+        var group = el.dataset.group;
+        var value = el.dataset.value;
+
+        if (group === 'redbull') {
+          if (el.classList.contains('selecionado')) {
+            el.classList.remove('selecionado');
+            rbSabores = rbSabores.filter(function(s) { return s !== value; });
+            atualizarLabelsRedBull();
+            updateTotal();
+            updateBtn();
+          } else {
+            if (rbSabores.length >= 2) return;
+            el.classList.add('selecionado');
+            rbSabores.push(value);
+            atualizarLabelsRedBull();
+            updateTotal();
+            updateBtn();
+            if (rbSabores.length === 2) {
+              setTimeout(function() {
+                var secJack = document.getElementById('sec-jack');
+                var targetId = (secJack && secJack.style.display !== 'none') ? 'sec-jack' : 'sec-gelo';
+                var target = document.getElementById(targetId);
+                if (!target) return;
+                var rect = target.getBoundingClientRect();
+                var windowHeight = window.innerHeight;
+                if (rect.bottom > windowHeight - 80) {
+                  var scrollAmount = rect.bottom - windowHeight + 100;
+                  window.scrollBy({ top: scrollAmount, behavior: 'smooth' });
+                }
+              }, 150);
+            }
+          }
+          return;
+        }
+
+        /* ── Segunda garrafa ── */
+        if (group === 'segunda') {
+          if (el.classList.contains('selecionado')) {
+            el.classList.remove('selecionado');
+            segundaGarrafaSelecionada = null;
+            if (isJack) {
+              document.getElementById('segunda-jack-sabor').style.display = 'none';
+              document.querySelectorAll('.chip-opt[data-group="segunda-jack"]').forEach(function(c) { c.classList.remove('selecionado'); });
+              segundaJackSabor = null;
+            }
+          } else {
+            document.querySelectorAll('.chip-opt[data-group="segunda"]').forEach(function(c) { c.classList.remove('selecionado'); });
+            el.classList.add('selecionado');
+            segundaGarrafaSelecionada = {
+              value: el.dataset.value,
+              preco: parseFloat(el.dataset.preco),
+              img:   el.dataset.img
+            };
+            if (isJack) {
+              document.getElementById('segunda-jack-sabor').style.display = '';
+            }
+          }
+          updateTotal(); updateBtn(); return;
+        }
+
+        /* ── 2ª garrafa upsell ── */
+        if (group === 'upsell-garrafa') {
+          if (el.classList.contains('selecionado')) {
+            el.classList.remove('selecionado');
+            upsellGarrafa = null;
+          } else {
+            document.querySelectorAll('.chip-opt[data-group="upsell-garrafa"]').forEach(function(c) {
+              c.classList.remove('selecionado');
+            });
+            el.classList.add('selecionado');
+            upsellGarrafa = {
+              id:    parseInt(el.dataset.id),
+              nome:  el.dataset.value,
+              preco: parseFloat(el.dataset.preco),
+              img:   el.dataset.img,
+              sabor: el.dataset.sabor || null
+            };
+          }
+          updateUpsellRbDisplay(); /* atualiza textos de milestone e totalizador */
+          updateTotal(); updateBtn(); return;
+        }
+
+        /* ── Sabor da 2ª garrafa Jack ── */
+        if (group === 'segunda-jack') {
+          if (el.classList.contains('selecionado')) {
+            el.classList.remove('selecionado');
+            segundaJackSabor = null;
+          } else {
+            document.querySelectorAll('.chip-opt[data-group="segunda-jack"]').forEach(function(c) { c.classList.remove('selecionado'); });
+            el.classList.add('selecionado');
+            segundaJackSabor = el.dataset.value;
+          }
+          updateTotal(); updateBtn(); return;
+        }
+
+        if (el.classList.contains('selecionado')) {
+          el.classList.remove('selecionado');
+          if (group === 'whisky-var') whiskySabor = null;
+          updateTotal();
+          updateBtn();
+          return;
+        }
+        document.querySelectorAll('.chip-opt[data-group="' + group + '"]').forEach(function(c) {
+          c.classList.remove('selecionado');
+        });
+        el.classList.add('selecionado');
+        if (group === 'whisky-var') whiskySabor = value;
+        updateTotal();
+        updateBtn();
+        if (group === 'whisky-var') {
+          setTimeout(function() {
+            var nextSec = document.getElementById('sec-segunda');
+            if (!nextSec || nextSec.style.display === 'none') {
+              nextSec = document.getElementById('sec-redbull');
+            }
+            if (!nextSec) return;
+            var rect = nextSec.getBoundingClientRect();
+            /* Rola SOMENTE para baixo — se a seção já está visível não mexe */
+            var visibleBottom = window.innerHeight - 155; /* deixa espaço pro footer */
+            if (rect.top > visibleBottom) {
+              window.scrollBy({ top: rect.top - 80, behavior: 'smooth' });
+            }
+          }, 150);
+        }
+      }
+
+      /* ── Upgrade garrafa → combo em-lugar ── */
+      function upgradeParaCombo() {
+        var comboEntry = garrafaToComboMap[produto.id];
+        if (!comboEntry) return;
+        var comboId = comboEntry.id;
+        var comboProd = PRODUTOS.find(function(p) { return p.id === comboId; });
+        if (!comboProd) return;
+
+        /* Atualiza estado */
+        produto   = comboProd;
+        isCombo   = true;
+        isGarrafa = false;
+
+        /* Atualiza card do produto */
+        document.getElementById('pd-img').src = comboEntry.img;
+        document.getElementById('pd-nome').textContent = comboProd.nome;
+        document.getElementById('pd-header-title').textContent = comboProd.nome;
+        document.getElementById('pd-desc').textContent = comboProd.desc;
+        document.getElementById('pd-preco-antigo').textContent =
+          'R$ ' + comboProd.precoAntigo.toFixed(2).replace('.', ',');
+        document.getElementById('pd-preco').textContent =
+          'R$ ' + comboProd.preco.toFixed(2).replace('.', ',');
+
+        /* Inicializa estado Red Bull */
+        rbQtyBase  = comboProd.rbQty || 6;
+        rbQtyTotal = rbQtyBase;
+        rbMetade   = rbQtyBase / 2;
+        rbSabores  = [];
+        var secSub = document.querySelector('#sec-redbull .sec-sub');
+        if (secSub) secSub.textContent =
+          'Escolha 1 sabor para as ' + rbQtyBase + ' latas, ou 2 sabores (' + (rbQtyBase / 2) + ' de cada)';
+        atualizarLabelsRedBull();
+
+        /* Jack: ativa flavour selector */
+        if (comboId === 2) {
+          isJack = true;
+          whiskySabor = null;
+          document.getElementById('sec-jack').style.display = '';
+        }
+
+        /* Segunda garrafa */
+        var garrafaInfo = comboGarrafaMap[comboProd.id];
+        if (garrafaInfo) {
+          document.getElementById('sec-segunda').style.display = '';
+          var segChips = document.getElementById('segunda-chips');
+          if (segChips) {
+            segChips.innerHTML =
+              '<div class="chip-opt" data-group="segunda"' +
+              ' data-value="' + garrafaInfo.nome.replace(/"/g, '&quot;') + '"' +
+              ' data-preco="' + garrafaInfo.preco + '"' +
+              ' data-img="' + garrafaInfo.img + '"' +
+              ' onclick="selecionarChip(this)">' +
+              '<img class="chip-img" src="' + garrafaInfo.img + '" alt="' + garrafaInfo.nome + '">' +
+              '<div class="chip-text-wrap">' +
+              '<span class="chip-label">' + garrafaInfo.nome + '</span>' +
+              '<span class="chip-price-tag">+R$ ' + garrafaInfo.preco.toFixed(2).replace('.', ',') + '</span>' +
+              '</div>' +
+              '<div class="chip-check"><i class="fa fa-check" style="font-size:11px;color:#1a1a1a"></i></div>' +
+              '</div>';
+          }
+        }
+
+        /* Mostra seções de combo */
+        document.getElementById('sec-redbull').style.display = '';
+        document.getElementById('sec-gelo').style.display = '';
+
+        /* Fecha popup e esconde seções de garrafa */
+        fecharPopupCombo();
+        document.getElementById('sec-upsell-garrafa').style.display = 'none';
+        document.getElementById('sec-upsell-rb').style.display = 'none';
+
+        /* Reset upsell */
+        upsellGarrafa = null;
+        geloQtys = { coco: 0, maca: 0, melancia: 0, morango: 0, maracuja: 0 };
+
+        updateBtn();
+        updateTotal();
+
+        /* Scroll para primeira seção obrigatória */
+        setTimeout(function() {
+          var firstSec = (isJack && comboId === 2)
+            ? document.getElementById('sec-jack')
+            : document.getElementById('sec-redbull');
+          if (firstSec) {
+            var rect = firstSec.getBoundingClientRect();
+            var scrollTo = window.pageYOffset + rect.top - (window.innerHeight - rect.height) / 2;
+            window.scrollTo({ top: Math.max(0, scrollTo), behavior: 'smooth' });
+          }
+        }, 150);
+      }
+
+      function setRbQty(qty) {
+        rbQtyTotal = qty;
+        document.querySelectorAll('.ob-badge-btn[data-rb-qty]').forEach(function(btn) {
+          btn.classList.toggle('active', parseInt(btn.dataset.rbQty) === qty);
+        });
+        atualizarLabelsRedBull();
+        updateTotal(); updateBtn();
+      }
+
+      /* ── Adicionar ao carrinho ── */
+      function adicionarCarrinho() {
+        var obsCliente = document.getElementById('pd-obs').value.trim();
+        var obs = '';
+        if (isCombo) {
+          var metade = rbQtyTotal / 2;
+          var rbDesc = rbSabores.length === 2
+            ? 'Red Bull: ' + metade + 'x ' + rbSabores[0] + ' + ' + metade + 'x ' + rbSabores[1]
+            : 'Red Bull: ' + rbQtyTotal + 'x ' + rbSabores[0];
+          obs = rbDesc;
+          if (whiskySabor) obs += '\nJack: ' + whiskySabor;
+          if (obsCliente) obs += '\nObs: ' + obsCliente;
+        } else {
+          obs = obsCliente;
+        }
+
+        CarrinhoData.adicionar(produto, 1, obs);
+
+        /* ── Order bumps ── */
+        if (isCombo && rbQtyTotal > rbQtyBase) {
+          var rbExtra = rbQtyTotal - rbQtyBase;
+          CarrinhoData.adicionar({
+            id: 998, nome: 'Red Bull ' + rbQtyTotal + 'x 250ml (extra)',
+            preco: rbExtraMap[rbQtyTotal] || 0, img: 'images/rb-tradicional.webp'
+          }, 1, '+' + rbExtra + ' latas');
+        }
+        if (segundaGarrafaSelecionada) {
+          var segundaObs = segundaJackSabor ? 'Sabor: ' + segundaJackSabor : '';
+          CarrinhoData.adicionar({
+            id: 997, nome: segundaGarrafaSelecionada.value + ' (2ª un. c/ desconto)',
+            preco: segundaGarrafaSelecionada.preco, img: segundaGarrafaSelecionada.img
+          }, 1, segundaObs);
+        }
+
+        var gt = geloTotalQty();
+        if (gt > 0) {
+          var geloKeyNome = { coco:'Sabor Coco', maca:'Sabor Maçã Verde', melancia:'Sabor Melancia', morango:'Sabor Morango', maracuja:'Sabor Maracujá' };
+          var geloDesc = [];
+          Object.keys(geloQtys).forEach(function(k) {
+            if (geloQtys[k] > 0) geloDesc.push(geloQtys[k] + 'x ' + geloKeyNome[k]);
+          });
+          CarrinhoData.adicionar({
+            id: 999, nome: 'Gelo de Coco - Coco Leve',
+            preco: getGeloTotal(gt), img: 'images/gelo-coco-padrao.webp'
+          }, 1, geloDesc.join(', '));
+        }
+
+        if (upsellGarrafa) {
+          var _rbNomes = { trad:'Tradicional', zero:'Zero', trop:'Tropical', mel:'Melancia' };
+          var _rbDescParts = [];
+          Object.keys(upsellRbQtys).forEach(function(k) {
+            if (upsellRbQtys[k] > 0) _rbDescParts.push(upsellRbQtys[k] + 'x ' + _rbNomes[k]);
+          });
+          var _totalRb   = upsellRbTotal();
+          var _rbCost    = getUpsellRbCost(_totalRb, true); /* COM garrafa: 3 grátis */
+          var _rbDescStr = _rbDescParts.length ? _rbDescParts.join(' + ') : '';
+          var _brindeNote = _totalRb <= 0 ? '(sem Red Bull)'
+            : _rbCost === 0               ? _rbDescStr + ' (brinde)'
+            : _rbDescStr + ' (3 grátis + extras)';
+          if (upsellGarrafa.sabor) _brindeNote += '\nSabor: ' + upsellGarrafa.sabor;
+          var _nomeRb = _totalRb > 0 ? ' + ' + _totalRb + 'x Red Bull' : '';
+          CarrinhoData.adicionar({
+            id: 996, nome: '2ª Garrafa: ' + upsellGarrafa.nome + _nomeRb,
+            preco: upsellGarrafa.preco + _rbCost, img: upsellGarrafa.img
+          }, 1, _brindeNote);
+        }
+        /* RBs sem garrafa selecionada */
+        if (!upsellGarrafa && upsellRbTotal() > 0) {
+          var _rbNomes2 = { trad:'Tradicional', zero:'Zero', trop:'Tropical', mel:'Melancia' };
+          var _rbParts2 = [];
+          Object.keys(upsellRbQtys).forEach(function(k) {
+            if (upsellRbQtys[k] > 0) _rbParts2.push(upsellRbQtys[k] + 'x ' + _rbNomes2[k]);
+          });
+          CarrinhoData.adicionar({
+            id: 995, nome: 'Red Bull ' + upsellRbTotal() + 'x 250ml',
+            preco: getUpsellRbCost(upsellRbTotal(), false), img: 'images/rb-tradicional.webp'
+          }, 1, _rbParts2.join(' + '));
+        }
+
+        window.location.href = 'carrinho.html';
+      }
+
+      /* Init */
+      updateTotal();
+      document.getElementById('pd-obs').addEventListener('input', function() {
+        document.getElementById('pd-obs-count').textContent = this.value.length;
+      });
+    }
+  </script>
+</body>
+</html>

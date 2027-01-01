@@ -1,0 +1,1 @@
+var ZE_CONFIG = {};

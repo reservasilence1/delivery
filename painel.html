@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel do funil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: dark; --bg:#12140f; --card:#1c1f16; --line:#313628; --text:#f4f1e4; --muted:#a8a894; --amber:#ffcc01; --good:#8fd18a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: "IBM Plex Sans", sans-serif; }
+    header { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 22px 28px; border-bottom: 1px solid var(--line); }
+    h1 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.03em; }
+    h2 { margin: 0 0 12px; font-size: 15px; font-weight: 600; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    main { padding: 22px 28px 48px; max-width: 1180px; margin: 0 auto; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    button, input { font: inherit; }
+    button { background: #2a2e22; color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
+    button.ativo, button.primario { background: var(--amber); color: #1a1a1a; border-color: var(--amber); font-weight: 600; }
+    .grades { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 18px 0; }
+    .card, .bloco { background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+    .card { padding: 16px; }
+    .card b { display: block; font-family: "IBM Plex Mono", monospace; font-size: 28px; margin-top: 6px; }
+    .card span, .muted { color: var(--muted); font-size: 12px; }
+    .bloco { padding: 16px; margin-top: 12px; }
+    .funil-item { display: grid; grid-template-columns: 160px 1fr 52px; gap: 10px; align-items: center; margin: 8px 0; font-size: 14px; }
+    .barra { height: 10px; background: #2c311f; border-radius: 99px; overflow: hidden; }
+    .barra i { display: block; height: 100%; background: var(--amber); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 500; }
+    .login { max-width: 420px; margin: 12vh auto; padding: 28px; }
+    .login input { width: 100%; margin: 14px 0; background: #10130d; color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+    .erro { color: #ffb4a8; font-size: 13px; }
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 800px) { .grades, .cols { grid-template-columns: 1fr 1fr; } header, main { padding-left: 16px; padding-right: 16px; } .funil-item { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div id="login" class="card login">
+    <h1>Painel do funil</h1>
+    <p class="sub">A senha é a variável PAINEL_SENHA, configurada na Cloudflare. Ela não fica nesta página.</p>
+    <input id="senha" type="password" placeholder="Senha" autocomplete="current-password">
+    <button class="primario" id="entrar">Entrar</button>
+    <p id="erro" class="erro"></p>
+  </div>
+  <div id="app" hidden>
+    <header>
+      <div>
+        <h1>Painel do funil</h1>
+        <div class="sub" id="status"></div>
+      </div>
+      <div class="row">
+        <button data-range="1d">Hoje</button>
+        <button data-range="7d" class="ativo">7 dias</button>
+        <button data-range="30d">30 dias</button>
+        <button id="sair">Sair</button>
+      </div>
+    </header>
+    <main>
+      <section class="bloco" id="pix-box">
+        <h2>PIX</h2>
+        <p class="muted" id="pix-status">Carregando o provedor atual.</p>
+        <div class="row" style="margin-top:12px">
+          <button data-pix="auto">Automático</button>
+          <button data-pix="aurapay">Só AuraPay</button>
+          <button data-pix="hub">Só o PIX anterior</button>
+        </div>
+      </section>
+      <section class="grades" id="numeros"></section>
+      <section class="bloco"><h2>Onde as pessoas param</h2><div id="funil"></div></section>
+      <div class="cols">
+        <section class="bloco"><h2>Onde clicaram</h2><div id="cliques"></div></section>
+        <section class="bloco"><h2>Páginas e origem</h2><div id="origens"></div></section>
+      </div>
+      <section class="bloco"><h2>Leads</h2><div id="leads"></div></section>
+      <section class="bloco"><h2>Vendas e PIX</h2><div id="vendas"></div></section>
+      <section class="bloco"><h2>Últimos eventos</h2><div id="eventos"></div></section>
+    </main>
+  </div>
+  <script>
+    var nomes = {
+      page_view: "Abriram uma página",
+      view_content: "Viram um produto",
+      add_to_cart: "Adicionaram ao carrinho",
+      view_cart: "Abriram o carrinho",
+      lead: "Deixaram contato",
+      address: "Informaram endereço",
+      initiate_checkout: "Geraram PIX",
+      purchase: "Pagaram"
+    };
+    var range = "7d";
+    var senha = sessionStorage.getItem("painel_senha") || "";
+
+    function reais(cents) {
+      return "R$ " + (Number(cents || 0) / 100).toFixed(2).replace(".", ",");
+    }
+    function quando(ts) {
+      if (!ts) return "";
+      return new Date(ts).toLocaleString("pt-BR");
+    }
+    function tabela(colunas, linhas) {
+      if (!linhas.length) return "<p class='muted'>Nada neste período.</p>";
+      return "<table><tr>" + colunas.map(function (c) { return "<th>" + c + "</th>"; }).join("") + "</tr>"
+        + linhas.join("") + "</table>";
+    }
+
+    async function carregar() {
+      var resposta = await fetch("/api/painel?range=" + range, { headers: { "x-painel-senha": senha } });
+      var dados = await resposta.json().catch(function () { return {}; });
+      if (!resposta.ok) throw new Error(dados.error || "Não foi possível carregar.");
+      document.getElementById("login").hidden = true;
+      document.getElementById("app").hidden = false;
+      var hora = new Date().toLocaleTimeString("pt-BR");
+      var base = dados.aviso
+        || (dados.capi
+          ? "Eventos do servidor ligados para o pixel."
+          : "O pixel do navegador está ativo. Faltam META_CAPI_TOKEN, META_CAPI_TOKEN_2 e META_CAPI_TOKEN_3 para o servidor enviar o Purchase.");
+      document.getElementById("status").textContent = base + " Atualizado às " + hora + ".";
+      var modo = dados.pix_provider || "auto";
+      var nomesPix = { auto: "Automático: EYT primeiro e, se falhar, AuraPay.", hub: "Somente o PIX anterior.", aurapay: "Somente a AuraPay." };
+      document.getElementById("pix-status").textContent = (nomesPix[modo] || nomesPix.auto)
+        + (dados.aurapay ? "" : " A chave da AuraPay ainda não está configurada.");
+      document.querySelectorAll("[data-pix]").forEach(function (b) {
+        b.classList.toggle("ativo", b.getAttribute("data-pix") === modo);
+      });
+      var cards = [
+        ["Visitantes", dados.visitantes],
+        ["Páginas vistas", dados.pageviews],
+        ["Leads", dados.leads_total || 0],
+        ["PIX gerados", dados.pix_gerados != null ? dados.pix_gerados : dados.checkouts],
+        ["Pagamentos", dados.purchases, reais(dados.receita_centavos)]
+      ];
+      document.getElementById("numeros").innerHTML = cards.map(function (c) {
+        return "<article class='card'><span>" + c[0] + (c[2] ? " · " + c[2] : "") + "</span><b>" + c[1] + "</b></article>";
+      }).join("");
+      var topo = Math.max.apply(null, dados.funil.map(function (f) { return f.pessoas; }).concat([1]));
+      document.getElementById("funil").innerHTML = dados.funil.map(function (f, i) {
+        var proximo = dados.funil[i + 1];
+        var queda = proximo ? Math.max(0, f.pessoas - proximo.pessoas) : 0;
+        return "<div class='funil-item'><span>" + (nomes[f.step] || f.step) + "</span><div class='barra'><i style='width:" + Math.round(f.pessoas / topo * 100) + "%'></i></div><b>" + f.pessoas + "</b></div>"
+          + (proximo ? "<div class='muted' style='margin:-4px 0 8px'>Saíram antes da próxima etapa: " + queda + "</div>" : "");
+      }).join("");
+      document.getElementById("cliques").innerHTML = tabela(["Clique", "Vezes"], dados.cliques.map(function (c) {
+        return "<tr><td>" + c.label + "</td><td>" + c.n + "</td></tr>";
+      }));
+      document.getElementById("origens").innerHTML = "<h2 style='font-size:13px'>Páginas</h2>" + tabela(["Página", "Vistas"], dados.paginas.map(function (p) {
+        return "<tr><td>" + (p.path || "/") + "</td><td>" + p.n + "</td></tr>";
+      })) + "<h2 style='font-size:13px;margin-top:16px'>Origem</h2>" + tabela(["Campanha", "Visitantes"], dados.origens.map(function (o) {
+        return "<tr><td>" + o.source + "</td><td>" + o.n + "</td></tr>";
+      }));
+      document.getElementById("leads").innerHTML = tabela(["Quando", "Nome", "Telefone", "E-mail", "Endereço", "Campanha", "fbclid"], dados.leads.map(function (l) {
+        var endereco = [l.rua, l.numero, l.bairro, l.cidade, l.estado, l.cep].filter(Boolean).join(", ");
+        return "<tr><td>" + quando(l.last_seen) + "</td><td>" + (l.nome || "—") + "</td><td>" + (l.telefone || "—") + "</td><td>" + (l.email || "—") + "</td><td>" + (endereco || "—") + "</td><td>" + (l.utm_campaign || l.utm_source || "direto") + "</td><td>" + (l.fbclid || "—") + "</td></tr>";
+      }));
+      document.getElementById("vendas").innerHTML = tabela(["Quando", "Status", "Valor", "Nome", "Telefone", "Campanha", "fbclid"], (dados.vendas || []).map(function (v) {
+        return "<tr><td>" + quando(v.created) + "</td><td>" + (v.paid ? "Pago" : "PIX gerado") + "</td><td>" + reais(v.amount) + "</td><td>" + (v.nome || "—") + "</td><td>" + (v.telefone || "—") + "</td><td>" + (v.utm_campaign || v.utm_source || "direto") + "</td><td>" + (v.fbclid || "—") + "</td></tr>";
+      }));
+      document.getElementById("eventos").innerHTML = tabela(["Quando", "Evento", "Quem", "Detalhe"], dados.eventos.map(function (e) {
+        return "<tr><td>" + quando(e.ts) + "</td><td>" + (nomes[e.name] || e.name) + "</td><td>" + (e.nome || "—") + "</td><td>" + (e.label || e.path || "") + (e.value_cents ? " · " + reais(e.value_cents) : "") + "</td></tr>";
+      }));
+    }
+
+    document.getElementById("entrar").onclick = function () {
+      senha = document.getElementById("senha").value;
+      sessionStorage.setItem("painel_senha", senha);
+      carregar().catch(function (e) { document.getElementById("erro").textContent = e.message; });
+    };
+    document.getElementById("senha").addEventListener("keydown", function (e) { if (e.key === "Enter") document.getElementById("entrar").click(); });
+    document.getElementById("sair").onclick = function () {
+      sessionStorage.removeItem("painel_senha");
+      location.reload();
+    };
+    document.querySelectorAll("[data-pix]").forEach(function (b) {
+      b.onclick = function () {
+        fetch("/api/painel", {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-painel-senha": senha },
+          body: JSON.stringify({ pix_provider: b.getAttribute("data-pix") })
+        }).then(function (resposta) { return resposta.json().then(function (dados) {
+          if (!resposta.ok) throw new Error(dados.error || "Não foi possível trocar o PIX.");
+          return carregar();
+        }); }).catch(function (e) { alert(e.message); });
+      };
+    });
+    document.querySelectorAll("[data-range]").forEach(function (b) {
+      b.onclick = function () {
+        document.querySelectorAll("[data-range]").forEach(function (x) { x.classList.remove("ativo"); });
+        b.classList.add("ativo");
+        range = b.getAttribute("data-range");
+        carregar().catch(function (e) { alert(e.message); });
+      };
+    });
+    if (senha) carregar().catch(function () {});
+    setInterval(function () {
+      if (!senha || document.hidden || document.getElementById("app").hidden) return;
+      carregar().catch(function () {});
+    }, 8000);
+  </script>
+</body>
+</html>
